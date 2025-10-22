@@ -1,0 +1,190 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.checkout-header {
+  height: 80px;
+  padding: 0 32px;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: $shadow-md;
+  border-bottom: 1px solid $color-border-light;
+
+  @media (max-width: 768px) {
+    height: 70px;
+    padding: 0 20px;
+  }
+}
+
+.header-content {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkout-header-left-section {
+  width: 180px;
+  display: flex;
+  align-items: center;
+
+  @media (max-width: 575px) {
+    width: auto;
+  }
+}
+
+.velora-logo {
+  width: 120px;
+  transition: transform $transition-base;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  @media (max-width: 575px) {
+    display: none;
+  }
+}
+
+.velora-mobile-logo {
+  display: none;
+
+  @media (max-width: 575px) {
+    display: inline-block;
+    height: 40px;
+  }
+}
+
+.checkout-header-middle-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  @media (max-width: 1000px) {
+    margin-right: 40px;
+  }
+
+  @media (max-width: 575px) {
+    margin-right: 0;
+  }
+}
+
+.checkout-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  @media (max-width: 1000px) {
+    font-size: 22px;
+  }
+
+  @media (max-width: 575px) {
+    font-size: 18px;
+  }
+
+  &::before {
+    content: "";
+    width: 4px;
+    height: 28px;
+    background: linear-gradient(135deg, $color-primary 0%, $color-accent 100%);
+    border-radius: $radius-full;
+
+    @media (max-width: 575px) {
+      height: 22px;
+    }
+  }
+}
+
+.return-to-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: $color-primary;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: $radius-md;
+  background: rgba($color-primary, 0.05);
+  transition: all $transition-base;
+  border: 1px solid transparent;
+
+  @media (max-width: 1000px) {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+
+  @media (max-width: 575px) {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    transition: transform $transition-base;
+  }
+
+  &:hover {
+    background: rgba($color-primary, 0.1);
+    border-color: $color-primary;
+    transform: translateX(-2px);
+
+    svg {
+      transform: translateX(-3px);
+    }
+  }
+
+  &:active {
+    transform: translateX(0);
+  }
+}
+
+.checkout-header-right-section {
+  text-align: right;
+  width: 180px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  @media (max-width: 1000px) {
+    width: auto;
+  }
+}
+
+.checkout-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: $color-text-secondary;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+
+  .progress-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $color-success;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 11px;
+  }
+}

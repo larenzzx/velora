@@ -1,0 +1,129 @@
+@use "../utils/variables" as *;
+
+// Base button styles
+%button-base {
+  font-weight: 600;
+  font-size: 14px;
+  transition: all $transition-base;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.button-primary {
+  @extend %button-base;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    $color-primary 0%,
+    $color-primary-dark 100%
+  );
+  border: none;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  padding: 10px 24px;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(
+      135deg,
+      $color-primary-hover 0%,
+      $color-primary-dark 100%
+    );
+    box-shadow: $shadow-lg;
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: $shadow-sm;
+  }
+
+  // Ripple effect on click
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  &:active::after {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+.button-secondary {
+  @extend %button-base;
+  color: $color-text-primary;
+  background: $color-bg-primary;
+  border: 1.5px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  padding: 10px 24px;
+
+  &:hover:not(:disabled) {
+    background-color: $color-bg-secondary;
+    border-color: $color-primary;
+    box-shadow: $shadow-md;
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    background-color: rgba($color-primary, 0.05);
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}
+
+.button-accent {
+  @extend %button-base;
+  color: white;
+  background: linear-gradient(135deg, $color-accent 0%, rgb(219, 39, 119) 100%);
+  border: none;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
+  padding: 10px 24px;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(
+      135deg,
+      rgb(219, 39, 119) 0%,
+      rgb(190, 24, 93) 100%
+    );
+    box-shadow: $shadow-lg;
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: $shadow-sm;
+  }
+}
+
+.button-ghost {
+  @extend %button-base;
+  color: $color-primary;
+  background: transparent;
+  border: none;
+  border-radius: $radius-lg;
+  padding: 10px 24px;
+
+  &:hover:not(:disabled) {
+    background-color: rgba($color-primary, 0.08);
+  }
+
+  &:active:not(:disabled) {
+    background-color: rgba($color-primary, 0.12);
+  }
+}

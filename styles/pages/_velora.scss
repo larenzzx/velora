@@ -1,0 +1,315 @@
+@use "../utils/mixins" as *;
+@use "../utils/variables" as *;
+
+.main {
+  margin-top: 70px;
+  background: $color-bg-secondary;
+  min-height: calc(100vh - 70px);
+  padding: 32px 16px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+}
+
+.product-container {
+  background: white;
+  padding: 24px;
+  border-radius: $radius-xl;
+  border: 1px solid $color-border-light;
+  box-shadow: $shadow-sm;
+  transition: all $transition-base;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, $color-primary 0%, $color-accent 100%);
+    transform: translateY(-3px);
+    transition: transform $transition-base;
+  }
+
+  &:hover {
+    box-shadow: $shadow-lg;
+    transform: translateY(-4px);
+    border-color: $color-border;
+
+    &::before {
+      transform: translateY(0);
+    }
+  }
+}
+
+.product-image-container {
+  @include flex-center;
+  height: 220px;
+  margin-bottom: 20px;
+  background: $color-bg-secondary;
+  border-radius: $radius-lg;
+  padding: 16px;
+  transition: all $transition-base;
+
+  .product-container:hover & {
+    background: rgba($color-primary, 0.03);
+  }
+}
+
+.product-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform $transition-slow;
+
+  .product-container:hover & {
+    transform: scale(1.05);
+  }
+}
+
+.product-name {
+  height: 44px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: $color-text-primary;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-rating-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.product-rating-stars {
+  width: 100px;
+  height: 18px;
+}
+
+.product-rating-count {
+  color: $color-text-light;
+  font-size: 13px;
+  cursor: pointer;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.product-price {
+  font-weight: 700;
+  font-size: 24px;
+  color: $color-text-primary;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+
+  .currency {
+    font-size: 16px;
+    color: $color-text-secondary;
+  }
+
+  .original-price {
+    font-size: 16px;
+    color: $color-text-light;
+    text-decoration: line-through;
+    font-weight: 400;
+  }
+}
+
+.product-quantity-container {
+  margin-bottom: 16px;
+
+  select {
+    padding: 8px 12px;
+    border: 1.5px solid $color-border;
+    border-radius: $radius-md;
+    background: white;
+    color: $color-text-primary;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover {
+      border-color: $color-primary;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+    }
+  }
+}
+
+.product-spacer {
+  flex: 1;
+}
+
+.added-to-cart {
+  color: $color-success;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: rgba($color-success, 0.08);
+  border-radius: $radius-md;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all $transition-base;
+
+  &.addedToCart {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  img {
+    height: 18px;
+    width: 18px;
+  }
+}
+
+.add-to-cart-button {
+  width: 100%;
+  padding: 12px 24px;
+  border-radius: $radius-full;
+  font-weight: 600;
+  font-size: 14px;
+  border: none;
+  background: linear-gradient(
+    135deg,
+    $color-primary 0%,
+    $color-primary-dark 100%
+  );
+  color: white;
+  cursor: pointer;
+  box-shadow: $shadow-md;
+  transition: all $transition-base;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+  }
+
+  &:hover {
+    background: linear-gradient(
+      135deg,
+      $color-primary-hover 0%,
+      $color-primary-dark 100%
+    );
+    box-shadow: $shadow-lg;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: $shadow-sm;
+
+    &::before {
+      width: 300px;
+      height: 300px;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// Badge for featured/new products
+.product-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: linear-gradient(135deg, $color-accent 0%, rgb(219, 39, 119) 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: $radius-full;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: $shadow-md;
+  z-index: 10;
+}
+
+// Wishlist button
+.wishlist-button {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: white;
+  border: none;
+  box-shadow: $shadow-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all $transition-base;
+  z-index: 10;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: $color-text-secondary;
+    fill: none;
+    transition: all $transition-base;
+  }
+
+  &:hover {
+    background: $color-bg-secondary;
+    transform: scale(1.1);
+
+    svg {
+      stroke: $color-accent;
+    }
+  }
+
+  &.active {
+    svg {
+      fill: $color-accent;
+      stroke: $color-accent;
+    }
+  }
+}
